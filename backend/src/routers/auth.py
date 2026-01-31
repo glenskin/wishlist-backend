@@ -9,7 +9,7 @@ from schemas import UserCreate, UserOut
 from database import get_db
 from models import User
 
-router = APIRouter(prefix="/api/auth", tags=["auth"])
+router = APIRouter(prefix="/auth", tags=["auth"])
 
 # Конфиг JWT (в проде используйте os.getenv("SECRET_KEY"))
 SECRET_KEY = "your-super-secret-key-change-in-prod-32-chars-min"  # Сгенерируйте: openssl rand -hex 32
@@ -18,7 +18,7 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
 pwd_context = CryptContext(schemes=["pbkdf2_sha256"], default="pbkdf2_sha256", pbkdf2_sha256__default_rounds=30000)
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/token")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/token")
 
 def verify_password(plain_password: str, hashed_password: str):
     return pwd_context.verify(plain_password, hashed_password)
